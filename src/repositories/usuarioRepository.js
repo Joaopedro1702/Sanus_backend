@@ -147,6 +147,7 @@ module.exports = {
     criarUsuario,
     buscarUsuarioPorId,
     buscarUsuarioPorEmail,
+    buscarUsuarioPorCpf,
     atualizarUsuario,
     atualizarPerfilUsuario,
     deletarUsuario,
