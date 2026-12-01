@@ -30,14 +30,13 @@ async function buscarUsuarioPorId({id}){
 }
 
 //Criando função de buscar usuário por Cpf
-
-/*async function buscarUsuarioPorCpf({cpf}){
+async function buscarUsuarioPorCpf({cpf}){
     const [result] = await db.query(
         "SELECT * FROM Tbl_Usuario WHERE cpf = ?",
         [cpf]
     );
     return result;
-}*/
+}
 
 async function buscarUsuarioPorEmail({email}) {
     const [result] = await db.query(
