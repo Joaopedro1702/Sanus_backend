@@ -205,6 +205,9 @@ crud("usuarios", {
   deletar: usuario.deletarUsuario,
 });
 
+//busca por cpf
+router.get('/usuarios/:cpf', consultar(usuario.buscarUsuarioPorCpf))
+
 const cliente = require("../repositories/clienteRepository");
 crud("clientes", {
   criar: cliente.criarCliente,
