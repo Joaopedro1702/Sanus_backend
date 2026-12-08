@@ -224,6 +224,8 @@ crud("produtos", {
   deletar: produto.deletarProduto,
 });
 
+router.get("/produtos/:nome", produto.buscarProdutoPorNome);
+
 const estoque = require("../repositories/estoqueRepository");
 const { error } = require("console");
 crud("estoque", {
