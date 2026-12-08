@@ -42,6 +42,17 @@ async function listaProdutosPorId({id}){
     return result
 }
 
+//buscando por nome
+async function buscarProdutoPorNome({nome}){
+    const n = `%${nome}%`;
+    const [result] = await db.query(
+        `SELECT * FROM Tbl_Produto
+        WHERE nome LIKE ?`,
+        [n]
+    );
+    return result
+}
+
 //Procedure para ver quantidade de produtos vindo direto do banco de dados em MySQL
 async function viewQuantidadeProduto(id_Produto){
     const [result] = await db.query(
@@ -86,6 +97,7 @@ module.exports = {
     atualizarProduto,
     listarProdutos,
     listaProdutosPorId,
+    buscarProdutoPorNome,
     deletarProduto,
     viewQuantidadeProduto
 };
