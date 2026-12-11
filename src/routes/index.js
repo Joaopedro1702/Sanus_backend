@@ -181,7 +181,6 @@ router.post("/pagamentos", autenticar,async (req,res) => {
       },
      });
 
-    const dadosCartao = pagamentoCartaoCredito
     const dadosPix = pagamentoMp.point_of_interaction?.transaction_data;
 
     return res.json({
@@ -304,7 +303,7 @@ router.get("/pedidos/:referencia", async (req, res, next) => {
       return res.status(404).json({error: "Pedido não encontrado."});
     }
 
-    return res.json(pedido);
+    return res.json(statusPedido);
   }catch(erro){
     return next(erro);
   }
